@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Simple Blog</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .post {
+      margin-bottom: 30px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background-color: #fafafa;
+    }
+
+    .post:hover {
+      background-color: #f0f8ff;
+      transform: scale(1.01);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .post h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .meta {
+      color: #777;
+      font-size: 0.9em;
+      margin-bottom: 10px;
+    }
+
+    .summary {
+      color: #444;
+      margin-bottom: 15px;
+    }
+
+    .full-content {
+      display: none;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .read-more {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #333;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .read-more:hover {
+      background-color: #555;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Simple Blog</h1>
+    <p>Sharing thoughts and ideas</p>
+  </header>
+
+  <div class="container">
+    <!-- Post 1 -->
+    <div class="post">
+      <h2>Why Learning to Code is Important</h2>
+      <p class="meta">By Jane Doe | August 6, 2025</p>
+      <p class="summary">Coding is no longer a niche skill—it’s a must-have in today’s digital world.</p>
+      <div class="full-content">
+        <p>From designing websites to automating tasks, coding empowers individuals across professions. Not only does it sharpen problem-solving and logical thinking, but it also opens up countless career opportunities. Even basic coding knowledge can help you better understand the technology you use every day.</p>
+      </div>
+      <span class="read-more" onclick="toggleContent(this)">Read More</span>
+    </div>
+
+    <!-- Post 2 -->
+    <div class="post">
+      <h2>Top 5 Productivity Tools for Students</h2>
+      <p class="meta">By John Smith | August 4, 2025</p>
+      <p class="summary">Discover the best free tools to stay organized, focused, and efficient in your academic life.</p>
+      <div class="full-content">
+        <ul>
+          <li><strong>Notion</strong> – All-in-one workspace for notes, tasks, and databases.</li>
+          <li><strong>Google Keep</strong> – Quick notes and reminders synced across devices.</li>
+          <li><strong>Trello</strong> – Visual project management for assignments and group tasks.</li>
+          <li><strong>Forest</strong> – Stay focused by growing virtual trees while you work.</li>
+          <li><strong>Pomofocus</strong> – Pomodoro timer that helps you break study into intervals.</li>
+        </ul>
+      </div>
+      <span class="read-more" onclick="toggleContent(this)">Read More</span>
+    </div>
+
+    <!-- Post 3 -->
+    <div class="post">
+      <h2>The Future of Artificial Intelligence</h2>
+      <p class="meta">By Sarah Lee | July 30, 2025</p>
+      <p class="summary">AI is rapidly transforming every industry. But what does the future hold?</p>
+      <div class="full-content">
+        <p>From healthcare to finance, AI is streamlining operations and creating new possibilities. As machine learning evolves, so do concerns around bias, privacy, and job displacement. The future of AI will depend on how we ethically guide its growth while ensuring human-centered development.</p>
+      </div>
+      <span class="read-more" onclick="toggleContent(this)">Read More</span>
+    </div>
+  </div>
+
+  <script>
+    function toggleContent(button) {
+      const post = button.closest('.post');
+      const content = post.querySelector('.full-content');
+
+      if (content.style.display === "none" || content.style.display === "") {
+        content.style.display = "block";
+        button.textContent = "Show Less";
+      } else {
+        content.style.display = "none";
+        button.textContent = "Read More";
+      }
+    }
+  </script>
+
+</body>
+</html>
